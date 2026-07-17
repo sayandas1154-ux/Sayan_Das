@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Project</title>
+    <link rel="stylesheet" href="gs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <h2>Student Management System</h2>
+        <ul>
+    <li><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+
+    <li><a href="#dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+
+    <li><a href="#students"><i class="fa-solid fa-user-graduate"></i> Students</a></li>
+
+    <li><a href="#attendance"><i class="fa-solid fa-calendar-check"></i> Attendance</a></li>
+</ul>
+<button id="themeBtn">🌙 Dark Mode</button>    
+
+</nav>
+
+    <section class="home">
+        <h1>Welcome to Student Management System</h1>
+        <p>Manage student records, attendance, and data easily.</p>
+    </section>
+
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <h1 id="totalStudents">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Present</h3>
+                <h1 id="presentCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Absent</h3>
+                <h1 id="absentCount">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Leave</h3>
+                <h1 id="leaveCount">0</h1>
+            </div>
+        </div> 
+
+    </section>
+
+    <section id="addStudentSection">
+        <h2>Add Student</h2>
+
+        <form id="studentForm">
+
+            <input 
+                type="text"
+                id="name"
+                placeholder="Student Name"
+                required
+            >
+
+            <input 
+                type="number"
+                id="roll"
+                min="1"
+                placeholder="Roll Number"
+                required
+            >
+
+            <input 
+            type="text"
+            id="course"
+            placeholder="Course"
+            required
+            >
+
+            <input
+            type="file"
+            id="photo"
+            accept="image/*"
+            >
+
+            <div class="removePhoto">
+            <input type="checkbox"
+                    id="removePhoto">
+            <label for="removePhoto">Remove Photo</label>
+            </div>
+
+        <button type="submit" id="submitBtn">
+            Add Student
+        </button>
+
+        </form>
+        
+    </section>
+
+    <section>
+
+        <input 
+        type="text"
+        id="search"
+        placeholder="Search Student..."
+    >
+
+    <select id="filter">
+        <option value="All">
+            All Attendance
+        </option>
+        <option value="Present">
+            Present
+        </option>
+        <option value="Absent">
+            Absent
+        </option>
+        <option value="Leave">
+            Leave
+        </option>
+    </select>
+
+    <select id="sort">
+        <option value="name">
+            Sort by Name
+        </option>
+        <option value="roll">
+            Sort by Roll
+        </option>
+    </select>
+
+    </section>
+    
+    <section id="students">
+        <h2>Student Details</h2>
+        <button id="exportBtn">Export to CSV</button>
+        <button id="resetBtn">Reset All</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sl. No.</th>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Roll</th>
+                    <th>Course</th>
+                    <th>Attendance</th>
+                    <th>Added Date & Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable">
+                
+            </tbody>
+        </table>
+
+    </section>
+
+    <section id="attendance">
+    <h2>Attendance Status</h2>
+    <p>
+            Attendance can be changed from the student table.
+    </p><br>
+
+    <p>Present (<span id="presentPercent">0%</span>)</p>
+    <div class="progress">
+        <div id="presentBar" class="presentBar"></div>
+    </div>
+
+    <p>Absent (<span id="absentPercent">0%</span>)</p>
+    <div class="progress">
+        <div id="absentBar" class="absentBar"></div>
+    </div>
+
+    <p>Leave (<span id="leavePercent">0%</span>)</p>
+    <div class="progress">
+        <div id="leaveBar" class="leaveBar"></div>
+    </div>
+    </section>
+
+    <footer>
+        <p>
+            &copy; 2026 Student Management System
+        </p>
+    </footer>
+
+    <script src="gs.js"></script>
+</body>
+</html>
